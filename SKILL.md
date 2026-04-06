@@ -137,10 +137,12 @@ San Francisco only. If the user asks for a task outside SF, let them know Doorst
 2. **researching** — Actively gathering info on availability, pricing, logistics.
 3. **needs_info** — Follow-up question for the user. Use `respond_to_task`.
 4. **quoted** — Plan and price ready. Show them to the user and ask for approval.
-5. **approved** — User approved, payment charged, tasker being assigned.
-6. **in_progress** — A tasker is actively working on the request.
-7. **completed** — Done. Resolution details available via `get_task`.
-8. **failed** / **cancelled** — Task did not complete.
+5. **payment_pending** — Approved but payment not yet collected. If card was declined, update payment method and call `approve_task` again.
+6. **approved** — User approved, payment charged, tasker being assigned.
+7. **scheduled** — Approved and paid. Dispatch is scheduled for a future service window.
+8. **in_progress** — A tasker is actively working on the request.
+9. **completed** — Done. Resolution details available via `get_task`.
+10. **failed** / **cancelled** — Task did not complete.
 
 ## Safety Rules
 
